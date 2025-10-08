@@ -1,24 +1,15 @@
 import tensorflow as tf
 import numpy as np
-import os
+from app.core.config import settings
 
 def load_model():
     """
-    Load the trained TB classification model
+    Load the trained TensorFlow/Keras model from file
     
     Returns:
-        Loaded Keras model
+        Loaded Keras model ready for predictions
     """
-    model_path = "model/best_model_epoch.keras"
-    
-    if not os.path.exists(model_path):
-        raise FileNotFoundError(f"Model file not found at: {model_path}")
-    
-    print(f"📦 Loading model from: {model_path}")
-    model = tf.keras.models.load_model(model_path)
-    print("✅ Model loaded successfully!")
-    
-    return model
+    return tf.keras.models.load_model(settings.MODEL_PATH)
 
 def predict_image(model, image_path, img_size=(64, 64)):
     """
@@ -30,47 +21,24 @@ def predict_image(model, image_path, img_size=(64, 64)):
         img_size: Target image size for model input
     
     Returns:
-        tuple: (predicted_class, confidence)
+        tuple: (predicted_class, confidence_percentage)
     """
-    try:
-        # Load and preprocess image (grayscale)
-        img = tf.keras.utils.load_img(
-            image_path, 
-            target_size=img_size, 
-            color_mode='grayscale'
-        )
-        
-        # Convert to array and normalize
-        img_array = tf.keras.utils.img_to_array(img) / 255.0
-        img_batch = img_array[np.newaxis, ...]  # Add batch dimension
-        
-        # Make prediction
-        predictions = model.predict(img_batch, verbose=0)
-        confidence = float(predictions[0][0]) * 100
-        
-        # Determine class based on threshold
-        predicted_class = "Tuberculosis" if predictions[0][0] > 0.5 else "Normal"
-        
-        return predicted_class, confidence
-        
-    except Exception as e:
-        raise Exception(f"Error in prediction: {str(e)}")
-
-def preprocess_image(image_file):
-    """
-    Preprocess uploaded image for model prediction
-    
-    Args:
-        image_file: Uploaded file object
-    
-    Returns:
-        Preprocessed image batch
-    """
-    # Load image from file-like object
+    # Load and preprocess image as grayscale
     img = tf.keras.utils.load_img(
-        image_file, 
-        target_size=(64, 64), 
+        image_path, 
+        target_size=img_size, 
         color_mode='grayscale'
     )
+    
+    # Convert to array and normalize pixel values to [0, 1]
     img_array = tf.keras.utils.img_to_array(img) / 255.0
-    return img_array[np.newaxis, ...]
+    img_batch = img_array[np.newaxis, ...]  # Add batch dimension
+    
+    # Make prediction (disable verbose output)
+    predictions = model.predict(img_batch, verbose=0)
+    confidence = float(predictions[0][0]) * 100
+    
+    # Determine class based on threshold (0.5 for binary classification)
+    predicted_class = "Tuberculosis" if predictions[0][0] > 0.5 else "Normal"
+    
+    return predicted_class, confidence

@@ -18,16 +18,13 @@ A deep learning project for detecting Tuberculosis (TB) from chest X-ray images 
 ```
 tb_chest_xray_app/
 ├── app/                    # FastAPI Web Application
-│   ├── __init__.py
+│   ├── api/               # API routes and endpoints
+│   ├── core/              # Configuration and lifecycle
+│   ├── utils/             # Utility functions
+│   ├── static/            # Frontend assets
 │   ├── main.py            # FastAPI application
 │   ├── models.py          # ML model functions
-│   ├── schemas.py         # Pydantic schemas
-│   └── static/            # Frontend assets
-│       ├── index.html
-│       ├── css/
-│       │   └── style.css
-│       └── js/
-│           └── app.js
+│   └── schemas.py         # Pydantic schemas
 ├── datasets/              # Dataset storage
 │   ├── tawsifurrahman/   # Original TB dataset
 │   └── test/             # Independent test set
@@ -117,6 +114,7 @@ Non-trainable params: 2,176
 ## 🌐 Web Application Features
 
 ### 🚀 FastAPI Backend
+- **Modular Architecture** with organized code structure
 - **RESTful API** with automatic OpenAPI documentation
 - **Real-time predictions** with image upload endpoint
 - **Health monitoring** and model information endpoints
@@ -171,6 +169,12 @@ Non-trainable params: 2,176
 - **IPython** == 9.6.0
 - **tqdm** == 4.67.1
 
+### ⚙️ Application Configuration
+- **Host**: localhost
+- **Port**: 8090
+- **Model Path**: model/best_model_epoch.keras
+- **Debug Mode**: Enabled
+
 ### 🔧 System Requirements
 - **Python**: 3.8+ (tested with packages above)
 - **Memory**: 8GB+ RAM recommended
@@ -192,6 +196,7 @@ Non-trainable params: 2,176
 - [x] Responsive web frontend interface
 - [x] Real-time prediction capabilities
 - [x] Professional documentation
+- [x] Modular code architecture
 
 ### 🎯 Model Strengths:
 - **Exceptional Performance**: AUC 0.9991 on validation
@@ -199,6 +204,7 @@ Non-trainable params: 2,176
 - **Medical Relevance**: High precision and recall for TB detection
 - **Production Ready**: Complete web application stack
 - **User Friendly**: Intuitive interface for medical professionals
+- **Modular Design**: Organized and maintainable codebase
 
 ## 📥 Installation & Usage
 
@@ -216,23 +222,26 @@ pip install -r requirements.txt
 
 ### Running the Application:
 ```bash
-# Start the FastAPI server
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+# Start the FastAPI server on port 8090
+uvicorn app.main:app --reload --host localhost --port 8090
+
+# Or use the configured settings
+uvicorn app.main:app --reload
 ```
 
 ### Access Points:
-- **Web Application**: http://localhost:8000
-- **API Documentation**: http://localhost:8000/docs
-- **Health Check**: http://localhost:8000/health
+- **Web Application**: http://localhost:8090
+- **API Documentation**: http://localhost:8090/docs
+- **Health Check**: http://localhost:8090/health
 
 ### Quick API Usage:
 ```python
 import requests
 
-# Make prediction
+# Make prediction on port 8090
 with open("xray_image.png", "rb") as f:
     response = requests.post(
-        "http://localhost:8000/predict/",
+        "http://localhost:8090/predict/",
         files={"file": ("xray.png", f, "image/png")}
     )
 result = response.json()
@@ -279,6 +288,7 @@ The model demonstrates exceptional performance with:
 - **Medical Focus**: Grayscale processing preserves radiological information
 
 ### 🌐 Web Application Design
+- **Modular Architecture**: Organized code structure for maintainability
 - **Modern Async Architecture**: FastAPI with async/await support
 - **Type Safety**: Pydantic schemas for request/response validation
 - **Professional UI**: Medical-grade interface with accessibility considerations
@@ -302,7 +312,7 @@ While metrics are exceptional, continued evaluation is needed:
 
 ## 🌟 Conclusion
 
-This project successfully demonstrates a complete, production-ready system for TB detection from chest X-rays. The custom CNN architecture achieves exceptional metrics (AUC: 0.9991) while the web application provides an intuitive interface for medical professionals. The combination of state-of-the-art deep learning with modern web technologies creates a powerful tool for medical image analysis.
+This project successfully demonstrates a complete, production-ready system for TB detection from chest X-rays. The custom CNN architecture achieves exceptional metrics (AUC: 0.9991) while the web application provides an intuitive interface for medical professionals. The modular codebase ensures maintainability and the system is configured for optimal local development on port 8090.
 
 The system is now fully operational and ready for research and educational use, showcasing the potential of AI in medical diagnostics while maintaining appropriate safeguards and disclaimers for responsible deployment.
 
@@ -312,6 +322,7 @@ The system is now fully operational and ready for research and educational use, 
 **Performance Level: Exceptional (AUC: 0.9991)**  
 **Web Interface: Fully Implemented**  
 **API: Production Ready**  
+**Port: 8090**  
 **Environment: Python 3.8+ with exact package versions specified**
 
-**🚀 Project successfully completed with full web application implementation!**
+**🚀 Project successfully completed with full web application implementation and modular architecture!**
