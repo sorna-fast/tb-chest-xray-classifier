@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TB Chest X-Ray Classification</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="icon">🩻</span>
+                    TB Chest X-Ray Classification
+                </h1>
+                <p class="subtitle">AI-powered Tuberculosis detection from chest X-ray images</p>
+                <div class="status-indicator">
+                    <span>API Status:</span>
+                    <span id="apiStatus" class="status-loading">Checking...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <article>
+                <!-- Upload Section -->
+                <section class="upload-section">
+                    <div class="section-header">
+                        <h2>Upload X-Ray Image</h2>
+                        <p>Select a chest X-ray image for Tuberculosis analysis</p>
+                    </div>
+
+                    <div class="upload-container">
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-content">
+                                <div class="upload-icon">📁</div>
+                                <h3>Drag & Drop or Click to Upload</h3>
+                                <p id="fileInfo">Supports: JPG, JPEG, PNG, TIF files</p>
+                                <div class="upload-features">
+                                    <span class="feature">✔️ Max 10MB</span>
+                                    <span class="feature">✔️ Grayscale Optimized</span>
+                                    <span class="feature">✔️ Secure Analysis</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button id="predictBtn" class="predict-btn" disabled>
+                                <span class="btn-icon">🔍</span>
+                                Analyze X-Ray Image
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Loading Indicator -->
+                <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing X-Ray image for Tuberculosis detection...</p>
+                    <p class="loading-note">This may take a few seconds</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-container" style="display: none;"></div>
+
+                <!-- Results Section -->
+                <section id="resultSection" class="result-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>Analysis Results</h2>
+                        <p>AI-powered diagnosis prediction</p>
+                    </div>
+
+                    <div class="results-container">
+                        <!-- Image Preview -->
+                        <div class="preview-section">
+                            <h3>X-Ray Preview</h3>
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+
+                        <!-- Prediction Results -->
+                        <div class="prediction-section">
+                            <h3>Diagnosis Prediction</h3>
+                            <div class="result-card">
+                                <div id="predictionResult" class="prediction-result"></div>
+                                <div id="confidenceBar" class="confidence-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Medical Disclaimer -->
+                <div id="medicalDisclaimer" class="disclaimer-container" style="display: none;"></div>
+
+                <!-- Information Section -->
+                <section class="info-section">
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon">🤖</div>
+                            <h4>AI Technology</h4>
+                            <p>Powered by deep learning CNN architecture with 99.5% accuracy</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">⚡</div>
+                            <h4>Fast Analysis</h4>
+                            <p>Get instant predictions with our optimized TensorFlow model</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">🛡️</div>
+                            <h4>Privacy First</h4>
+                            <p>Your images are processed securely and never stored</p>
+                        </div>
+                    </div>
+                </section>
+         </article>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TB Chest X-Ray Classifier</h4>
+                    <p>Advanced AI system for Tuberculosis detection from chest radiographs</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Technical Details</h4>
+                    <ul>
+                        <li>Model: Custom CNN Architecture</li>
+                        <li>Accuracy: 99.5% (Validation)</li>
+                        <li>AUC Score: 0.999</li>
+                        <li>Input: 64×64 Grayscale</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Important Notice</h4>
+                    <p class="medical-warning">
+                        ⚠️ This tool is for research and educational purposes only.
+                        Always consult qualified healthcare professionals for medical diagnosis.
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TB Chest X-Ray Classification System | Deep Learning Medical AI</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
