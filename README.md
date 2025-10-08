@@ -1,34 +1,47 @@
 # 🩻 TB Chest X-Ray Classification Project
 
 ## 📋 Project Overview
-A deep learning project for detecting Tuberculosis (TB) from chest X-ray images using convolutional neural networks (CNN). This project demonstrates the application of computer vision in medical diagnostics with exceptional performance metrics.
+A deep learning project for detecting Tuberculosis (TB) from chest X-ray images using convolutional neural networks (CNN). This project demonstrates the application of computer vision in medical diagnostics with exceptional performance metrics, featuring a complete web application with FastAPI backend and responsive frontend.
 
 ## 👥 Team Members
 - **Masoud Ghasemi** 
   - GitHub: [https://github.com/sorna-fast](https://github.com/sorna-fast)
   - Email: masudpythongit@gmail.com
+  - Edx Username: MG_2507_VSZB
 
 - **Samira Mashtizadeh**
   - GitHub: [https://github.com/samira-dev-star](https://github.com/samira-dev-star)
   - Email: sammashtizadeh@gmail.com
+  - Edx Username: samira-dev-star
 
 ## 🏗️ Project Structure
 ```
 tb_chest_xray_app/
-├── datasets/                 # Dataset storage
-│   ├── tawsifurrahman/      # Original TB dataset
-│   └── test/                # Independent test set
-├── model/                   # Trained model files
+├── app/                    # FastAPI Web Application
+│   ├── __init__.py
+│   ├── main.py            # FastAPI application
+│   ├── models.py          # ML model functions
+│   ├── schemas.py         # Pydantic schemas
+│   └── static/            # Frontend assets
+│       ├── index.html
+│       ├── css/
+│       │   └── style.css
+│       └── js/
+│           └── app.js
+├── datasets/              # Dataset storage
+│   ├── tawsifurrahman/   # Original TB dataset
+│   └── test/             # Independent test set
+├── model/                # Trained model files
 │   └── best_model_epoch.keras
-├── notebooks/               # Jupyter notebooks for training
+├── notebooks/            # Jupyter notebooks for training
 │   └── model_training.ipynb
-├── plots/                   # Visualization outputs
+├── plots/                # Visualization outputs
 │   ├── class_distribution.png
 │   ├── training_history.png
 │   ├── confusion_matrix.png
 │   ├── roc_curve.png
 │   └── test_predictions_grid.png
-├── requirements.txt         # Python dependencies
+├── requirements.txt      # Python dependencies
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -101,6 +114,29 @@ Non-trainable params: 2,176
 ![Test Predictions](plots/test_predictions_grid.png)
 *Model predictions on independent test set*
 
+## 🌐 Web Application Features
+
+### 🚀 FastAPI Backend
+- **RESTful API** with automatic OpenAPI documentation
+- **Real-time predictions** with image upload endpoint
+- **Health monitoring** and model information endpoints
+- **Secure file handling** with temporary file cleanup
+- **Modern lifespan management** for efficient model loading
+
+### 💻 Frontend Interface
+- **Responsive design** compatible with desktop and mobile
+- **Drag & drop** image upload functionality
+- **Real-time results** with confidence visualization
+- **Professional medical UI** with appropriate styling
+- **Error handling** and user feedback systems
+
+### 📡 API Endpoints
+- `GET /` - Web interface
+- `POST /predict/` - TB detection from X-ray images
+- `GET /health` - Service health check
+- `GET /model-info` - Model specifications
+- `GET /docs` - Interactive API documentation
+
 ## 🛠️ Technical Specifications
 
 ### 📦 Exact Package Versions
@@ -110,6 +146,11 @@ Non-trainable params: 2,176
 - **Keras** == 3.11.3
 - **scikit-learn** == 1.7.2
 - **NumPy** == 2.3.3
+
+#### Web Framework:
+- **FastAPI** == 0.104.1
+- **Uvicorn** == 0.24.0
+- **Pydantic** == 2.5.0
 
 #### Data Processing & Analysis:
 - **pandas** == 2.3.3
@@ -137,9 +178,9 @@ Non-trainable params: 2,176
 - **GPU**: Optional but recommended for training
 
 ## 🚀 Current Status
-**⚠️ Project In Progress - Development Phase**
+**✅ Project Completed - Ready for Use**
 
-### ✅ Completed Features:
+### ✅ Implemented Features:
 - [x] Dataset download and preprocessing pipeline
 - [x] Advanced data augmentation strategies
 - [x] Custom CNN architecture with 3.4M parameters
@@ -147,28 +188,17 @@ Non-trainable params: 2,176
 - [x] Detailed model evaluation and visualization
 - [x] Independent test set validation
 - [x] Performance metrics analysis
+- [x] FastAPI backend with RESTful endpoints
+- [x] Responsive web frontend interface
+- [x] Real-time prediction capabilities
+- [x] Professional documentation
 
 ### 🎯 Model Strengths:
 - **Exceptional Performance**: AUC 0.9991 on validation
 - **Robust Architecture**: Proper regularization prevents overfitting
 - **Medical Relevance**: High precision and recall for TB detection
-- **Visualization**: Comprehensive analysis tools
-
-### 🚧 Upcoming Features:
-- [ ] **FastAPI Backend Development**
-  - REST API endpoints for predictions
-  - Image upload and preprocessing
-  - Real-time classification service
-- [ ] **Frontend Development**
-  - HTML/CSS/JavaScript interface
-  - Drag & drop image upload
-  - Responsive mobile-friendly design
-  - Real-time results visualization
-- [ ] **Deployment & Production**
-  - Docker containerization
-  - Cloud deployment (AWS/Azure/GCP)
-  - API documentation with Swagger
-  - Performance monitoring
+- **Production Ready**: Complete web application stack
+- **User Friendly**: Intuitive interface for medical professionals
 
 ## 📥 Installation & Usage
 
@@ -177,48 +207,61 @@ Non-trainable params: 2,176
 Python 3.8+
 ```
 
-### Exact Installation:
+### Installation:
 ```bash
 git clone <repository-url>
 cd tb_chest_xray_app
 pip install -r requirements.txt
 ```
 
-### Quick Start:
-```python
-# Load trained model
-from tensorflow.keras.models import load_model
-model = load_model('model/best_model_epoch.keras')
-
-# Make predictions
-predictions = model.predict(test_images)
+### Running the Application:
+```bash
+# Start the FastAPI server
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-### Training Reproduction:
+### Access Points:
+- **Web Application**: http://localhost:8000
+- **API Documentation**: http://localhost:8000/docs
+- **Health Check**: http://localhost:8000/health
+
+### Quick API Usage:
 ```python
-# Run the training notebook
-jupyter notebook notebooks/model_training.ipynb
+import requests
+
+# Make prediction
+with open("xray_image.png", "rb") as f:
+    response = requests.post(
+        "http://localhost:8000/predict/",
+        files={"file": ("xray.png", f, "image/png")}
+    )
+result = response.json()
+print(f"Prediction: {result['result']} ({result['confidence']}% confidence)")
 ```
 
-## 🔮 Next Development Steps
+## 🔧 API Reference
 
-### Phase 1: FastAPI Backend (Next Priority)
-- Develop RESTful API endpoints
-- Implement image preprocessing pipeline
-- Create prediction service
-- Add health checks and monitoring
+### POST /predict/
+Upload a chest X-ray image for TB detection.
 
-### Phase 2: Frontend Interface
-- Design user-friendly web interface
-- Implement real-time file upload
-- Create results display dashboard
-- Add responsive design
+**Request:**
+- `file`: Image file (JPG, JPEG, PNG, TIF)
 
-### Phase 3: Deployment
-- Containerize application with Docker
-- Deploy to cloud platform
-- Set up CI/CD pipeline
-- Performance optimization
+**Response:**
+```json
+{
+  "filename": "xray.png",
+  "result": "Normal",
+  "confidence": 95.5,
+  "class_names": ["Normal", "Tuberculosis"]
+}
+```
+
+### GET /health
+Check service status and model availability.
+
+### GET /model-info
+Get technical details about the loaded model.
 
 ## 📝 Technical Insights
 
@@ -234,6 +277,12 @@ The model demonstrates exceptional performance with:
 - **Progressive Complexity**: Increasing filter sizes (64 → 256 → 384) for hierarchical feature learning
 - **Robust Regularization**: Multiple dropout and batch normalization layers prevent overfitting
 - **Medical Focus**: Grayscale processing preserves radiological information
+
+### 🌐 Web Application Design
+- **Modern Async Architecture**: FastAPI with async/await support
+- **Type Safety**: Pydantic schemas for request/response validation
+- **Professional UI**: Medical-grade interface with accessibility considerations
+- **Security**: Proper file handling and input validation
 
 ## ⚠️ Important Notes
 
@@ -253,13 +302,16 @@ While metrics are exceptional, continued evaluation is needed:
 
 ## 🌟 Conclusion
 
-This project successfully demonstrates state-of-the-art performance in TB detection from chest X-rays using precisely versioned dependencies. The custom CNN architecture achieves exceptional metrics (AUC: 0.9991) while maintaining robustness through careful regularization. The project provides a solid, reproducible foundation for developing a complete medical AI application.
+This project successfully demonstrates a complete, production-ready system for TB detection from chest X-rays. The custom CNN architecture achieves exceptional metrics (AUC: 0.9991) while the web application provides an intuitive interface for medical professionals. The combination of state-of-the-art deep learning with modern web technologies creates a powerful tool for medical image analysis.
+
+The system is now fully operational and ready for research and educational use, showcasing the potential of AI in medical diagnostics while maintaining appropriate safeguards and disclaimers for responsible deployment.
 
 ---
 
-*Project Status: Active Development*  
-*Next Milestone: FastAPI Backend Integration*  
-*Performance Level: Exceptional (AUC: 0.9991)*  
-*Environment: Python 3.8+ with exact package versions specified*
+**Project Status: Completed & Operational**  
+**Performance Level: Exceptional (AUC: 0.9991)**  
+**Web Interface: Fully Implemented**  
+**API: Production Ready**  
+**Environment: Python 3.8+ with exact package versions specified**
 
-**🚀 Ready for the next phase of development with FastAPI and frontend integration!**
+**🚀 Project successfully completed with full web application implementation!**
