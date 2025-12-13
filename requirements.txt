@@ -61,7 +61,7 @@ pyparsing==3.2.5
 python-dateutil==2.9.0.post0
 python-multipart==0.0.20
 pytz==2025.2
-pywin32==311
+#pywin32==311
 PyYAML==6.0.3
 pyzmq==27.1.0
 requests==2.32.5

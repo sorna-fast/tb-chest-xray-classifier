@@ -3,7 +3,6 @@ from fastapi.staticfiles import StaticFiles
 from app.core.lifespan import lifespan
 from app.core.config import settings
 from app.api.routes import api_router
-
 # Create FastAPI application with lifespan management
 app = FastAPI(
     title=settings.PROJECT_NAME,
