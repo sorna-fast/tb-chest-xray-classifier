@@ -1,5 +1,3 @@
-Here's the updated README.md with the exact package versions:
-
 # 🩻 TB Chest X-Ray Classification Project
 
 ## 📋 Project Overview
@@ -362,6 +360,51 @@ pytest tests/ -v
 
 # Generate coverage report
 pytest --cov=app --cov-report=term-missing
+```
+
+### Docker Deployment (Recommended)
+
+The project is fully containerized. You can run the application without manually installing dependencies.
+
+#### Prerequisites
+- Docker Engine 20.10+
+- Docker Compose V2 (optional)
+
+#### Build and Run with Docker Compose
+```bash
+# Build the image (tests run automatically during build)
+docker-compose build
+
+# Start the container in background
+docker-compose up -d
+```
+
+The application will be available on port `8090`:
+- **Web App**: http://localhost:8090
+- **API Docs**: http://localhost:8090/docs
+- **Health Check**: http://localhost:8090/health
+
+#### Build and Run with Docker (without Compose)
+```bash
+# Build the image
+docker build -t tb-chest-xray-classifier .
+
+# Run the container
+docker run -d -p 8090:8090 --name chest-xray tb-chest-xray-classifier
+```
+
+#### Automated Tests During Build
+During `docker build`, all 24 tests are executed automatically. If any test fails, the image build stops.
+
+#### GPU Support (Optional)
+If you have an NVIDIA GPU and want to use it:
+1. In `Dockerfile`, comment the line `FROM python:3.11-slim-bullseye AS base` and uncomment `FROM tensorflow/tensorflow:2.16.1-gpu AS base`.
+2. In `docker-compose.yml`, uncomment the `deploy` section.
+3. When running, add `--gpus all`.
+
+#### Stop and Remove
+```bash
+docker-compose down
 ```
 
 ### Access Points:
