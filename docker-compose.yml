@@ -1,0 +1,20 @@
+services:
+  tb-classifier:
+    build:
+      context: .
+      target: production
+    container_name: chest-xray-classifier
+    ports:
+      - "8090:8090"
+    restart: unless-stopped
+    environment:
+      - DEBUG=False
+    
+    # Leave a comment if you use GPU.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
